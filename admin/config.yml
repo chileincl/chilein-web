@@ -1,12 +1,12 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: chileincl/chilein-web
   branch: main
 
 media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
 
 collections:
-  # Colección para publicar Guías y Material PIE
   - name: "recursos"
     label: "Guías y Material PIE"
     folder: "content/recursos"
@@ -39,15 +39,3 @@ collections:
       - {label: "Archivo Guía (PDF)", name: "pdf", widget: "file", required: false}
       - {label: "Presentación (PPT)", name: "ppt", widget: "file", required: false}
       - {label: "ID Video YouTube (Opcional)", name: "youtube_id", widget: "string", required: false}
-
-  # Colección para publicar Tareas
-  - name: "tareas"
-    label: "Tareas Asignadas"
-    folder: "content/tareas"
-    create: true
-    slug: "{{slug}}"
-    fields:
-      - {label: "Título de la Tarea", name: "title", widget: "string"}
-      - {label: "Curso Asignado", name: "curso", widget: "string"}
-      - {label: "Detalle de la Tarea", name: "body", widget: "markdown"}
-      - {label: "Fecha de Entrega", name: "fecha", widget: "datetime"}
