@@ -1,0 +1,53 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  # Colección para publicar Guías y Material PIE
+  - name: "recursos"
+    label: "Guías y Material PIE"
+    folder: "content/recursos"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Título del Recurso", name: "title", widget: "string"}
+      - label: "Curso"
+        name: "curso"
+        widget: "select"
+        options:
+          - {label: "1° Básico", value: "1basico"}
+          - {label: "2° Básico", value: "2basico"}
+          - {label: "3° Básico", value: "3basico"}
+          - {label: "4° Básico", value: "4basico"}
+          - {label: "5° Básico", value: "5basico"}
+          - {label: "6° Básico", value: "6basico"}
+          - {label: "7° Básico", value: "7basico"}
+          - {label: "8° Básico", value: "8basico"}
+          - {label: "1° Medio", value: "1medio"}
+          - {label: "2° Medio", value: "2medio"}
+          - {label: "3° Medio", value: "3medio"}
+          - {label: "4° Medio", value: "4medio"}
+      - label: "Categoría/Tipo"
+        name: "tipo"
+        widget: "select"
+        options: ["Programa PIE", "Socioemocional", "Lenguaje", "Matemáticas", "Minijuego"]
+      - {label: "Descripción breve", name: "description", widget: "text"}
+      - {label: "Orientaciones Pedagógicas", name: "body", widget: "markdown"}
+      - {label: "Archivo Guía (PDF)", name: "pdf", widget: "file", required: false}
+      - {label: "Presentación (PPT)", name: "ppt", widget: "file", required: false}
+      - {label: "ID Video YouTube (Opcional)", name: "youtube_id", widget: "string", required: false}
+
+  # Colección para publicar Tareas
+  - name: "tareas"
+    label: "Tareas Asignadas"
+    folder: "content/tareas"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Título de la Tarea", name: "title", widget: "string"}
+      - {label: "Curso Asignado", name: "curso", widget: "string"}
+      - {label: "Detalle de la Tarea", name: "body", widget: "markdown"}
+      - {label: "Fecha de Entrega", name: "fecha", widget: "datetime"}
