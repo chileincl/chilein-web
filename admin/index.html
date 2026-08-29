@@ -8,18 +8,45 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-slate-100 min-h-screen text-slate-800 font-sans p-4 md:p-8 flex flex-col items-center justify-center">
+<body class="bg-slate-100 min-h-screen text-slate-800 font-sans p-4 md:p-8 flex items-center justify-center">
 
-    <div class="w-full max-w-lg bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-200">
-        <!-- Cabecera -->
+    <!-- 1. PANTALLA DE ACCESO (PIDE CONTRASEÑA) -->
+    <div id="loginSection" class="w-full max-w-md bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-200">
         <div class="text-center mb-6">
             <h1 class="text-2xl font-black text-indigo-600 flex items-center justify-center gap-2">
                 Chilein.cl <span class="text-xs bg-indigo-100 text-indigo-700 font-semibold px-2 py-0.5 rounded-full">Admin</span>
             </h1>
-            <p class="text-xs text-slate-500 mt-1">Publica recursos al instante directamente a la web</p>
+            <p class="text-xs text-slate-500 mt-1">Ingresa tu clave de administración para acceder</p>
         </div>
 
-        <!-- Formulario -->
+        <form onsubmit="validarAcceso(event)" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Contraseña</label>
+                <input type="password" id="claveInput" placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" required>
+            </div>
+
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-lock"></i> Entrar al Panel
+            </button>
+
+            <p id="errorMsg" class="text-red-500 text-xs font-bold text-center hidden">Contraseña incorrecta. Inténtalo de nuevo.</p>
+        </form>
+    </div>
+
+    <!-- 2. FORMULARIO DE PUBLICACIÓN (OCULTO HASTA INGRESAR LA CLAVE) -->
+    <div id="adminPanel" class="w-full max-w-lg bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-200 hidden">
+        <!-- Cabecera -->
+        <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+            <div>
+                <h1 class="text-xl font-black text-indigo-600">Chilein.cl Admin</h1>
+                <p class="text-xs text-slate-500">Publicación instantánea</p>
+            </div>
+            <button onclick="cerrarSesion()" class="text-xs text-slate-400 hover:text-red-500 font-semibold transition flex items-center gap-1">
+                <i class="fa-solid fa-right-from-bracket"></i> Salir
+            </button>
+        </div>
+
+        <!-- Formulario de Recurso -->
         <form id="guiaForm" onsubmit="guardarGuia(event)" class="space-y-4">
             <div>
                 <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Título del Recurso</label>
@@ -71,13 +98,33 @@
         </form>
     </div>
 
-    <!-- Script de Conexión a Supabase -->
     <script>
-        // CONFIGURACIÓN DE SUPABASE (REEMPLAZA ESTOS VALORES)
+        // CONTRASEÑA DE ACCESO (CÁMBIALA AQUÍ SI DESEAS OTRA)
+        const CLAVE_ADMIN = "chilein2026";
+
+        // DATOS DE CONEXIÓN A SUPABASE
         const SUPABASE_URL = 'https://posmvpqppvvmuybqnkqk.supabase.co';
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvc212cHFwcHZ2bXV5YnFua3FrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MzQyMTcsImV4cCI6MjEwMzUxMDIxN30.KlZRD6ZxTbjhuBplfsYpLz70HhAg4hi_Qs1ZaXUOLM4';
 
         const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        function validarAcceso(e) {
+            e.preventDefault();
+            const pass = document.getElementById('claveInput').value;
+            if (pass === CLAVE_ADMIN) {
+                document.getElementById('loginSection').classList.add('hidden');
+                document.getElementById('adminPanel').classList.remove('hidden');
+            } else {
+                document.getElementById('errorMsg').classList.remove('hidden');
+            }
+        }
+
+        function cerrarSesion() {
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('claveInput').value = '';
+            document.getElementById('errorMsg').classList.add('hidden');
+        }
 
         async function guardarGuia(e) {
             e.preventDefault();
