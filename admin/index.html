@@ -5,154 +5,105 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Administración - Chilein.cl</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-slate-100 min-h-screen text-slate-800 font-sans p-4 md:p-8">
+<body class="bg-slate-100 min-h-screen text-slate-800 font-sans p-4 md:p-8 flex flex-col items-center justify-center">
 
-    <!-- PANTALLA DE LOGIN -->
-    <div id="loginSection" class="max-w-md mx-auto bg-white rounded-2xl p-6 shadow-md border border-slate-200 mt-12">
+    <div class="w-full max-w-lg bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-200">
+        <!-- Cabecera -->
         <div class="text-center mb-6">
-            <h1 class="text-2xl font-black text-indigo-600">Chilein.cl Admin</h1>
-            <p class="text-xs text-slate-500 mt-1">Ingresa tu clave para gestionar los recursos</p>
-        </div>
-        <form onsubmit="validarAcceso(event)" class="space-y-4">
-            <div>
-                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Contraseña</label>
-                <input type="password" id="passInput" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-500 text-sm" placeholder="Escribe tu clave aquí..." required>
-            </div>
-            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition">
-                Ingresar al Panel
-            </button>
-            <p id="errorMsg" class="text-red-500 text-xs font-bold text-center hidden">Contraseña incorrecta. Inténtalo de nuevo.</p>
-        </form>
-    </div>
-
-    <!-- PANTALLA DEL PANEL DE CREACIÓN -->
-    <div id="adminPanel" class="max-w-3xl mx-auto hidden space-y-6">
-        
-        <!-- Cabecera Admin -->
-        <div class="bg-indigo-600 text-white rounded-2xl p-6 flex justify-between items-center shadow-sm">
-            <div>
-                <h2 class="text-xl font-bold">Generador de Tarjetas y Guías</h2>
-                <p class="text-indigo-200 text-xs mt-0.5">Crea nuevas publicaciones sin tocar la estructura del código.</p>
-            </div>
-            <button onclick="cerrarSesion()" class="bg-indigo-700 hover:bg-indigo-800 text-xs font-bold px-3 py-2 rounded-lg transition">
-                Cerrar Sesión
-            </button>
+            <h1 class="text-2xl font-black text-indigo-600 flex items-center justify-center gap-2">
+                Chilein.cl <span class="text-xs bg-indigo-100 text-indigo-700 font-semibold px-2 py-0.5 rounded-full">Admin</span>
+            </h1>
+            <p class="text-xs text-slate-500 mt-1">Publica recursos al instante directamente a la web</p>
         </div>
 
         <!-- Formulario -->
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
-            <h3 class="text-lg font-bold text-slate-800 border-b pb-2">1. Datos del Recurso</h3>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Título de la Guía</label>
-                    <input type="text" id="titulo" placeholder="Ej: Sumas con Pictogramas" class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Curso / Nivel</label>
-                    <select id="curso" class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-sm">
-                        <option value="1basico">1° Básico</option>
-                        <option value="2basico">2° Básico</option>
-                        <option value="3basico">3° Básico</option>
-                        <option value="4basico">4° Básico</option>
-                        <option value="5basico">5° Básico</option>
-                        <option value="6basico">6° Básico</option>
-                        <option value="1medio">1° Medio</option>
-                        <option value="2medio">2° Medio</option>
-                    </select>
-                </div>
+        <form id="guiaForm" onsubmit="guardarGuia(event)" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Título del Recurso</label>
+                <input type="text" id="titulo" placeholder="Ej: Sumas con Pictogramas" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" required>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Categoría / Asignatura</label>
-                    <input type="text" id="tipo" placeholder="Ej: PIE, Lenguaje, Matemáticas" class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-sm">
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Curso / Nivel</label>
+                    <select id="curso" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <optgroup label="Básica">
+                            <option value="1° Básico">1° Básico</option>
+                            <option value="2° Básico">2° Básico</option>
+                            <option value="3° Básico">3° Básico</option>
+                            <option value="4° Básico">4° Básico</option>
+                            <option value="5° Básico">5° Básico</option>
+                            <option value="6° Básico">6° Básico</option>
+                            <option value="7° Básico">7° Básico</option>
+                            <option value="8° Básico">8° Básico</option>
+                        </optgroup>
+                        <optgroup label="Media">
+                            <option value="1° Medio">1° Medio</option>
+                            <option value="2° Medio">2° Medio</option>
+                            <option value="3° Medio">3° Medio</option>
+                            <option value="4° Medio">4° Medio</option>
+                        </optgroup>
+                    </select>
                 </div>
+
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Nombre del Archivo HTML</label>
-                    <input type="text" id="archivoHtml" placeholder="Ej: guia-1basico-sumas.html" class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-sm">
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Tipo / Categoría</label>
+                    <input type="text" id="tipo" placeholder="Ej: PIE, Lenguaje" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" required>
                 </div>
             </div>
 
             <div>
                 <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Descripción Breve</label>
-                <textarea id="descripcion" rows="2" placeholder="Explicación corta para mostrar en la tarjeta..." class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-sm"></textarea>
+                <textarea id="descripcion" rows="3" placeholder="Resumen corto de la guía o material..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" required></textarea>
             </div>
 
-            <button onclick="generarCodigo()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition">
-                ⚡ Generar Código de Tarjeta
-            </button>
-        </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Enlace del Recurso (Drive / Canva)</label>
+                <input type="url" id="linkGuia" placeholder="https://drive.google.com/file/d/..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" required>
+            </div>
 
-        <!-- Resultado Generado -->
-        <div id="resultadoSection" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hidden space-y-3">
-            <h3 class="text-lg font-bold text-slate-800">2. Código Generado</h3>
-            <p class="text-xs text-slate-500">Copia este bloque de código y pégalo dentro de la sección <code class="bg-slate-100 text-indigo-600 px-1 py-0.5 rounded">&lt;div id="resourcesGrid"&gt;</code> en tu archivo <code class="bg-slate-100 text-indigo-600 px-1 py-0.5 rounded">index.html</code>:</p>
-            
-            <textarea id="codigoOutput" rows="6" class="w-full bg-slate-900 text-emerald-400 font-mono text-xs p-4 rounded-xl" readonly></textarea>
-            
-            <button onclick="copiarCodigo()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-4 py-2 rounded-lg transition">
-                📋 Copiar Código al Portapapeles
+            <button type="submit" id="btnSubmit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2 mt-2">
+                <i class="fa-solid fa-paper-plane"></i> Publicar Inmediatamente
             </button>
-        </div>
-
+        </form>
     </div>
 
-    <!-- SCRIPT DE LOGICA -->
+    <!-- Script de Conexión a Supabase -->
     <script>
-        // CONTRASEÑA DE ACCESO (CÁMBIALA AQUÍ SI DESEAS)
-        const CLAVE_ADMIN = "chilein2026";
+        // CONFIGURACIÓN DE SUPABASE (REEMPLAZA ESTOS VALORES)
+        const SUPABASE_URL = 'https://posmvpqppvvmuybqnkqk.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvc212cHFwcHZ2bXV5YnFua3FrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MzQyMTcsImV4cCI6MjEwMzUxMDIxN30.KlZRD6ZxTbjhuBplfsYpLz70HhAg4hi_Qs1ZaXUOLM4';
 
-        function validarAcceso(e) {
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        async function guardarGuia(e) {
             e.preventDefault();
-            const pass = document.getElementById('passInput').value;
-            if (pass === CLAVE_ADMIN) {
-                document.getElementById('loginSection').classList.add('hidden');
-                document.getElementById('adminPanel').classList.remove('hidden');
-                document.getElementById('errorMsg').classList.add('hidden');
+            const btn = document.getElementById('btnSubmit');
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Publicando...';
+            btn.disabled = true;
+
+            const datos = {
+                titulo: document.getElementById('titulo').value,
+                curso: document.getElementById('curso').value,
+                tipo: document.getElementById('tipo').value,
+                descripcion: document.getElementById('descripcion').value,
+                link_guia: document.getElementById('linkGuia').value
+            };
+
+            const { error } = await supabase.from('guias').insert([datos]);
+
+            if (error) {
+                alert('Ocurrió un error al publicar: ' + error.message);
             } else {
-                document.getElementById('errorMsg').classList.remove('hidden');
+                alert('🎉 ¡Guía publicada con éxito en chilein.cl!');
+                document.getElementById('guiaForm').reset();
             }
-        }
 
-        function cerrarSesion() {
-            document.getElementById('adminPanel').classList.add('hidden');
-            document.getElementById('loginSection').classList.remove('hidden');
-            document.getElementById('passInput').value = '';
-        }
-
-        function generarCodigo() {
-            const titulo = document.getElementById('titulo').value || 'Sin Título';
-            const curso = document.getElementById('curso').value;
-            const tipo = document.getElementById('tipo').value || 'PIE';
-            const archivoHtml = document.getElementById('archivoHtml').value || 'guia.html';
-            const descripcion = document.getElementById('descripcion').value || 'Descripción del recurso.';
-            
-            const cursoTexto = document.getElementById('curso').options[document.getElementById('curso').selectedIndex].text;
-
-            const codigo = `<div class="card bg-white p-6 rounded-2xl border border-slate-200 shadow-sm" data-course="${curso}" data-text="${titulo.toLowerCase()} ${tipo.toLowerCase()}">
-    <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">${cursoTexto} • ${tipo}</span>
-    <h4 class="text-lg font-bold mt-3 text-slate-800">${titulo}</h4>
-    <p class="text-sm text-slate-500 mt-2">${descripcion}</p>
-    <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center">
-        <span class="text-xs text-emerald-600 font-bold">Gratuito</span>
-        <a href="${archivoHtml}" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1">
-            Ver Recurso <i class="fa-solid fa-arrow-right text-[10px]"></i>
-        </a>
-    </div>
-</div>`;
-
-            document.getElementById('codigoOutput').value = codigo;
-            document.getElementById('resultadoSection').classList.remove('hidden');
-        }
-
-        function copiarCodigo() {
-            const copyText = document.getElementById("codigoOutput");
-            copyText.select();
-            document.execCommand("copy");
-            alert("¡Código copiado con éxito!");
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Publicar Inmediatamente';
+            btn.disabled = false;
         }
     </script>
 </body>
