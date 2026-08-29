@@ -4,65 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Admin - Chilein.cl</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-<body class="bg-slate-100 min-h-screen text-slate-800 font-sans p-4 md:p-8 flex items-center justify-center">
+<body class="bg-slate-100 min-h-screen text-slate-800 font-sans p-4 flex items-center justify-center">
 
-    <!-- 1. PANTALLA DE LOGIN (SIN FORMULARIO NATIVO PARA EVITAR RECARGAS Y BUCLES) -->
-    <div id="loginSection" class="w-full max-w-md bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-200">
+    <!-- 1. PANTALLA DE ACCESO (CLAVE) -->
+    <div id="loginSection" class="w-full max-w-md bg-white rounded-2xl p-6 shadow-lg border border-slate-200">
         <div class="text-center mb-6">
-            <h1 class="text-2xl font-black text-indigo-600 flex items-center justify-center gap-2">
-                Chilein.cl <span class="text-xs bg-indigo-100 text-indigo-700 font-semibold px-2.5 py-1 rounded-full">Admin</span>
-            </h1>
-            <p class="text-xs text-slate-500 mt-1">Ingresa tu clave de administración</p>
+            <h1 class="text-2xl font-black text-indigo-600">Chilein.cl <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">Admin</span></h1>
+            <p class="text-xs text-slate-500 mt-1">Ingresa tu contraseña para administrar</p>
         </div>
 
         <div class="space-y-4">
             <div>
                 <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Contraseña</label>
-                <input type="password" id="claveInput" onkeyup="if(event.key === 'Enter') validarAcceso()" placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                <input type="password" id="claveInput" onkeypress="if(event.key==='Enter') entrar()" placeholder="••••••••" class="w-full bg-slate-50 border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
             </div>
 
-            <button type="button" onclick="validarAcceso()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
-                <i class="fa-solid fa-lock"></i> Entrar al Panel
+            <button type="button" onclick="entrar()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition">
+                🔓 Entrar al Panel
             </button>
 
-            <div id="loginError" class="hidden p-3 bg-red-50 border border-red-200 text-red-600 text-xs rounded-xl font-medium text-center">
-                <i class="fa-solid fa-circle-exclamation mr-1"></i> Contraseña incorrecta. Inténtalo de nuevo.
+            <div id="loginError" class="hidden p-3 bg-red-50 text-red-600 text-xs rounded-xl font-medium text-center border border-red-200">
+                ❌ Contraseña incorrecta.
             </div>
         </div>
     </div>
 
     <!-- 2. PANEL DE PUBLICACIÓN -->
-    <div id="adminPanel" class="w-full max-w-lg bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-200 hidden">
-        <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+    <div id="adminPanel" class="w-full max-w-lg bg-white rounded-2xl p-6 shadow-lg border border-slate-200 hidden">
+        <div class="flex justify-between items-center mb-6 pb-4 border-b">
             <div>
-                <h1 class="text-xl font-black text-indigo-600">Chilein.cl Admin</h1>
-                <p class="text-xs text-slate-500">Publicador de recursos en vivo</p>
+                <h1 class="text-xl font-black text-indigo-600">Publicar Recurso</h1>
+                <p class="text-xs text-slate-500">Chilein.cl</p>
             </div>
-            <button type="button" onclick="cerrarSesion()" class="text-xs text-slate-400 hover:text-red-500 font-semibold transition flex items-center gap-1">
-                <i class="fa-solid fa-right-from-bracket"></i> Salir
+            <button type="button" onclick="salir()" class="text-xs text-slate-400 hover:text-red-500 font-bold">
+                Cerrar Sesión
             </button>
         </div>
 
-        <!-- Banner de Avisos -->
-        <div id="statusBanner" class="hidden mb-4 p-4 rounded-xl text-xs font-medium"></div>
+        <div id="alertaBanner" class="hidden mb-4 p-3 rounded-xl text-xs font-medium"></div>
 
         <div class="space-y-4">
             <div>
-                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Título del Recurso</label>
-                <input type="text" id="titulo" placeholder="Ej: Iniciación a la Lectura" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Título de la Guía</label>
+                <input type="text" id="titulo" placeholder="Ej: Iniciación a la Lectura" class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Curso / Nivel</label>
-                    <select id="curso" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Curso</label>
+                    <select id="curso" class="w-full bg-slate-50 border rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                         <option value="1basico">1° Básico</option>
                         <option value="2basico">2° Básico</option>
                         <option value="3basico">3° Básico</option>
@@ -79,79 +73,73 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Categoría / Asignatura</label>
-                    <input type="text" id="tipo" placeholder="Ej: Programa PIE, Lenguaje" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Asignatura / Tipo</label>
+                    <input type="text" id="tipo" placeholder="Ej: PIE, Lenguaje" class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                 </div>
             </div>
 
             <div>
                 <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Descripción Breve</label>
-                <textarea id="descripcion" rows="3" placeholder="Resumen que se mostrará en la tarjeta..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+                <textarea id="descripcion" rows="3" placeholder="Resumen corto de la guía..." class="w-full bg-slate-50 border rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Enlace del Recurso (PDF / Drive / Canva)</label>
-                <input type="url" id="linkGuia" placeholder="https://drive.google.com/..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Enlace (Drive / Canva / PDF)</label>
+                <input type="url" id="linkGuia" placeholder="https://drive.google.com/..." class="w-full bg-slate-50 border rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
             </div>
 
-            <button type="button" onclick="guardarGuia()" id="btnSubmit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2 mt-2">
-                <i class="fa-solid fa-paper-plane"></i> Publicar Inmediatamente
+            <button type="button" onclick="publicar()" id="btnSubmit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition">
+                🚀 Publicar Inmediatamente
             </button>
         </div>
     </div>
 
     <script>
-        const CLAVE_ADMIN = "chilein2026";
+        const CLAVE_CORRECTA = "chilein2026";
 
-        // CONFIGURACIÓN DE SUPABASE
+        // TU URL DE SUPABASE (YA CONFIGURADA DE TU CAPTURA DE PANTALLA)
         const SUPABASE_URL = "https://posmvpqppvvmuybqnkqk.supabase.co";
+        
+        // ⚠️ PEGA AQUÍ TU CLAVE ANON_PUBLIC DE SUPABASE
         const SUPABASE_KEY = "PEGA_AQUI_TU_CLAVE_ANON_PUBLIC";
 
         let supabase = null;
-        if (window.supabase && typeof window.supabase.createClient === 'function') {
-            supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-        }
+        try {
+            if (window.supabase) {
+                supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+            }
+        } catch(e) {}
 
-        function validarAcceso() {
-            const pass = document.getElementById('claveInput').value.trim();
-            const errDiv = document.getElementById('loginError');
-
-            if (pass === CLAVE_ADMIN) {
+        function entrar() {
+            const val = document.getElementById('claveInput').value;
+            if (val === CLAVE_CORRECTA) {
                 document.getElementById('loginSection').classList.add('hidden');
                 document.getElementById('adminPanel').classList.remove('hidden');
-                errDiv.classList.add('hidden');
             } else {
-                errDiv.classList.remove('hidden');
+                document.getElementById('loginError').classList.remove('hidden');
             }
         }
 
-        function cerrarSesion() {
+        function salir() {
             document.getElementById('adminPanel').classList.add('hidden');
             document.getElementById('loginSection').classList.remove('hidden');
             document.getElementById('claveInput').value = '';
-            ocultarBanner();
+            document.getElementById('loginError').classList.add('hidden');
         }
 
-        function mostrarBanner(mensaje, esExito) {
-            const banner = document.getElementById('statusBanner');
-            banner.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200', 'bg-red-50', 'text-red-700', 'border-red-200');
-            
+        function mostrarAviso(msg, esExito) {
+            const b = document.getElementById('alertaBanner');
+            b.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'bg-emerald-50', 'text-emerald-700');
             if (esExito) {
-                banner.classList.add('bg-emerald-50', 'text-emerald-700', 'border', 'border-emerald-200');
-                banner.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${mensaje}`;
+                b.classList.add('bg-emerald-50', 'text-emerald-700');
+                b.innerHTML = '✅ ' + msg;
             } else {
-                banner.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
-                banner.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> ${mensaje}`;
+                b.classList.add('bg-red-50', 'text-red-700');
+                b.innerHTML = '⚠️ ' + msg;
             }
         }
 
-        function ocultarBanner() {
-            document.getElementById('statusBanner').classList.add('hidden');
-        }
-
-        async function guardarGuia() {
-            ocultarBanner();
-
+        async function publicar() {
             const titulo = document.getElementById('titulo').value.trim();
             const curso = document.getElementById('curso').value;
             const tipo = document.getElementById('tipo').value.trim();
@@ -159,20 +147,18 @@
             const linkGuia = document.getElementById('linkGuia').value.trim();
 
             if (!titulo || !tipo || !descripcion || !linkGuia) {
-                mostrarBanner('Por favor completa todos los campos del formulario.', false);
+                mostrarAviso("Por favor completa todos los campos.", false);
+                return;
+            }
+
+            if (SUPABASE_KEY.includes('PEGA_AQUI')) {
+                mostrarAviso("Falta pegar tu clave ANON public en la variable SUPABASE_KEY.", false);
                 return;
             }
 
             const btn = document.getElementById('btnSubmit');
-            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Publicando...';
+            btn.innerText = "Publicando...";
             btn.disabled = true;
-
-            if (SUPABASE_KEY.includes('PEGA_AQUI')) {
-                mostrarBanner('Aviso: Recuerda reemplazar PEGA_AQUI_TU_CLAVE_ANON_PUBLIC con la clave anon de tu proyecto Supabase.', false);
-                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Publicar Inmediatamente';
-                btn.disabled = false;
-                return;
-            }
 
             try {
                 const { error } = await supabase.from('guias').insert([{
@@ -184,19 +170,19 @@
                 }]);
 
                 if (error) {
-                    mostrarBanner(`Error al guardar: ${error.message}`, false);
+                    mostrarAviso("Error de base de datos: " + error.message, false);
                 } else {
-                    mostrarBanner('🎉 ¡Guía publicada con éxito! Ya se encuentra disponible en chilein.cl', true);
+                    mostrarAviso("¡Guía publicada con éxito en la web!", true);
                     document.getElementById('titulo').value = '';
                     document.getElementById('tipo').value = '';
                     document.getElementById('descripcion').value = '';
                     document.getElementById('linkGuia').value = '';
                 }
             } catch (err) {
-                mostrarBanner(`Error de conexión: ${err.message}`, false);
+                mostrarAviso("Error de conexión: " + err.message, false);
             }
 
-            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Publicar Inmediatamente';
+            btn.innerText = "🚀 Publicar Inmediatamente";
             btn.disabled = false;
         }
     </script>

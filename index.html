@@ -7,173 +7,99 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .card-anim { transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .card-anim:hover { transform: translateY(-3px); box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.12); }
-    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
 
-    <!-- Leyenda Superior -->
-    <div class="bg-emerald-600 text-white text-xs font-medium py-2 px-4 text-center">
-        🌱 Proyecto 100% gratuito y de libre distribución para escuelas y profes de Chile.
-    </div>
-
-    <!-- Navegación -->
-    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-            <a href="index.html" class="text-2xl font-black text-indigo-600 flex items-center gap-2">
+            <a href="index.html" class="text-2xl font-black text-indigo-600">
                 Chilein.cl <span class="text-xs bg-indigo-100 text-indigo-700 font-semibold px-2 py-0.5 rounded-full">PIE</span>
             </a>
-            
-            <nav class="flex items-center space-x-4 text-sm font-semibold text-slate-600">
-                <a href="#cursos" class="hover:text-indigo-600 transition">Recursos</a>
-                <a href="admin/index.html" class="bg-indigo-50 text-indigo-600 px-3 py-1.5 rounded-full hover:bg-indigo-100 transition flex items-center gap-1">
-                    <i class="fa-solid fa-lock text-xs"></i> Admin
-                </a>
-            </nav>
+            <a href="admin/index.html" class="bg-indigo-50 text-indigo-600 px-3 py-1.5 rounded-full font-semibold text-xs hover:bg-indigo-100">
+                🔒 Admin
+            </a>
         </div>
     </header>
 
-    <!-- Banner Principal -->
-    <section class="bg-gradient-to-b from-indigo-600 to-indigo-800 text-white py-12 px-4 text-center">
-        <div class="max-w-3xl mx-auto">
-            <span class="bg-indigo-500/50 text-indigo-100 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-indigo-400/30">
-                Comunidad Educativa Abierta
-            </span>
-            <h1 class="text-3xl md:text-5xl font-extrabold mt-4 mb-4 leading-tight">
-                Aquí todos y todas nos apoyamos 🤝
-            </h1>
-            <p class="text-indigo-100 text-sm md:text-base max-w-2xl mx-auto mb-6">
-                Guías adaptadas, actividades con pictograma y material con enfoque PIE para descarga gratuita.
-            </p>
-        </div>
+    <!-- Banner -->
+    <section class="bg-indigo-700 text-white py-12 px-4 text-center">
+        <h1 class="text-3xl md:text-5xl font-extrabold mb-3">Aquí todos y todas nos apoyamos 🤝</h1>
+        <p class="text-indigo-100 text-sm md:text-base max-w-xl mx-auto">Recursos y guías adaptadas 100% gratuitas para docentes y equipos PIE.</p>
     </section>
 
-    <!-- Filtros y Búsqueda -->
-    <section id="cursos" class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
-        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-8">
-            <h2 class="text-xl font-bold text-slate-800 mb-4">Encuentra material por nivel educativo</h2>
-            
-            <div class="flex flex-col md:flex-row gap-4">
-                <div class="w-full md:w-1/3">
-                    <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Nivel Escolar</label>
-                    <select id="courseSelect" onchange="filterResources()" class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-4 py-2.5 font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
-                        <option value="todos">Todos los Cursos</option>
-                        <optgroup label="Básica">
-                            <option value="1basico">1° Básico</option>
-                            <option value="2basico">2° Básico</option>
-                            <option value="3basico">3° Básico</option>
-                            <option value="4basico">4° Básico</option>
-                            <option value="5basico">5° Básico</option>
-                            <option value="6basico">6° Básico</option>
-                            <option value="7basico">7° Básico</option>
-                            <option value="8basico">8° Básico</option>
-                        </optgroup>
-                        <optgroup label="Media">
-                            <option value="1medio">1° Medio</option>
-                            <option value="2medio">2° Medio</option>
-                            <option value="3medio">3° Medio</option>
-                            <option value="4medio">4° Medio</option>
-                        </optgroup>
-                    </select>
-                </div>
-
-                <div class="w-full md:w-2/3">
-                    <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Buscador</label>
-                    <input type="text" id="searchInput" onkeyup="filterResources()" placeholder="Escribe 'lectura', 'matemáticas', 'pie'..." class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 outline-none">
-                </div>
+    <!-- Filtros -->
+    <section class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border mb-8 flex flex-col md:flex-row gap-4">
+            <div class="w-full md:w-1/3">
+                <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Curso</label>
+                <select id="courseSelect" onchange="filtrar()" class="w-full bg-slate-50 border rounded-xl p-2.5 text-sm">
+                    <option value="todos">Todos los Cursos</option>
+                    <option value="1basico">1° Básico</option>
+                    <option value="2basico">2° Básico</option>
+                    <option value="3basico">3° Básico</option>
+                    <option value="4basico">4° Básico</option>
+                    <option value="5basico">5° Básico</option>
+                    <option value="6basico">6° Básico</option>
+                    <option value="1medio">1° Medio</option>
+                    <option value="2medio">2° Medio</option>
+                </select>
+            </div>
+            <div class="w-full md:w-2/3">
+                <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Buscar</label>
+                <input type="text" id="searchInput" onkeyup="filtrar()" placeholder="Buscar por palabra clave..." class="w-full bg-slate-50 border rounded-xl p-2.5 text-sm">
             </div>
         </div>
 
-        <!-- Contenedor Dinámico -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="resourcesGrid">
-            <div class="col-span-full text-center py-12 text-slate-400">
-                <i class="fa-solid fa-spinner animate-spin text-2xl mb-2"></i>
-                <p class="text-sm">Cargando apoyos educativos...</p>
-            </div>
+            <div class="col-span-full text-center py-10 text-slate-400">Cargando material...</div>
         </div>
     </section>
-
-    <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500 mt-auto">
-        <p>Chilein.cl — Apoyos educativos para todos y todas.</p>
-    </footer>
 
     <script>
         const SUPABASE_URL = "https://posmvpqppvvmuybqnkqk.supabase.co";
         const SUPABASE_KEY = "PEGA_AQUI_TU_CLAVE_ANON_PUBLIC";
 
-        const GUIAS_EJEMPLO = [
-            {
-                titulo: "Iniciación a la Lectura y Vocales",
-                curso: "1basico",
-                tipo: "Programa PIE",
-                descripcion: "Guía adaptada con pictogramas y macrotipo para el aprendizaje inicial de vocales.",
-                link_guia: "https://drive.google.com"
-            },
-            {
-                titulo: "Comprensión de Textos Argumentativos",
-                curso: "2medio",
-                tipo: "Lenguaje",
-                descripcion: "Esquemas visuales y organizadores gráficos para facilitar la identificación de tesis.",
-                link_guia: "https://drive.google.com"
-            }
-        ];
-
-        async function cargarGuias() {
+        async function cargar() {
             const grid = document.getElementById('resourcesGrid');
-            let listaGuias = [];
-
             try {
                 if (window.supabase && !SUPABASE_KEY.includes('PEGA_AQUI')) {
                     const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
                     const { data, error } = await client.from('guias').select('*').order('id', { ascending: false });
                     if (!error && data && data.length > 0) {
-                        listaGuias = data;
+                        grid.innerHTML = '';
+                        data.forEach(g => {
+                            grid.innerHTML += `
+                                <div class="card bg-white p-6 rounded-2xl border shadow-sm" data-course="${g.curso}" data-text="${g.titulo.toLowerCase()} ${g.tipo.toLowerCase()}">
+                                    <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2.5 py-1 rounded-full">${g.curso.toUpperCase()} • ${g.tipo}</span>
+                                    <h3 class="text-lg font-bold mt-3">${g.titulo}</h3>
+                                    <p class="text-sm text-slate-500 mt-2">${g.descripcion}</p>
+                                    <div class="mt-4 pt-4 border-t flex justify-between items-center">
+                                        <span class="text-xs text-emerald-600 font-bold">Gratuito</span>
+                                        <a href="${g.link_guia}" target="_blank" class="bg-indigo-600 text-white text-xs font-bold px-4 py-2 rounded-lg">Ver Recurso →</a>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        return;
                     }
                 }
-            } catch (e) {
-                console.log("Usando datos de respaldo.");
-            }
+            } catch(e) {}
 
-            if (listaGuias.length === 0) {
-                listaGuias = GUIAS_EJEMPLO;
-            }
+            grid.innerHTML = '<div class="col-span-full text-center py-10 text-slate-400">No hay guías publicadas todavía o falta configurar la clave Supabase.</div>';
+        }
 
-            grid.innerHTML = '';
-            listaGuias.forEach(g => {
-                grid.innerHTML += `
-                    <div class="card card-anim bg-white p-6 rounded-2xl border border-slate-200 shadow-sm" data-course="${g.curso}" data-text="${g.titulo.toLowerCase()} ${g.tipo.toLowerCase()}">
-                        <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">${g.curso.toUpperCase()} • ${g.tipo}</span>
-                        <h4 class="text-lg font-bold mt-3 text-slate-800">${g.titulo}</h4>
-                        <p class="text-sm text-slate-500 mt-2">${g.descripcion}</p>
-                        <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center">
-                            <span class="text-xs text-emerald-600 font-bold">Gratuito</span>
-                            <a href="${g.link_guia}" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1">
-                                Ver Recurso <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                            </a>
-                        </div>
-                    </div>
-                `;
+        function filtrar() {
+            const c = document.getElementById('courseSelect').value;
+            const s = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.card').forEach(card => {
+                const matchC = (c === 'todos' || card.getAttribute('data-course') === c);
+                const matchS = card.getAttribute('data-text').includes(s);
+                card.style.display = (matchC && matchS) ? 'block' : 'none';
             });
         }
 
-        function filterResources() {
-            const course = document.getElementById('courseSelect').value;
-            const search = document.getElementById('searchInput').value.toLowerCase();
-            const cards = document.querySelectorAll('.card');
-
-            cards.forEach(card => {
-                const cardCourse = card.getAttribute('data-course');
-                const cardText = card.getAttribute('data-text').toLowerCase();
-                const matchesCourse = (course === 'todos' || cardCourse === course);
-                const matchesSearch = cardText.includes(search);
-
-                card.style.display = (matchesCourse && matchesSearch) ? 'block' : 'none';
-            });
-        }
-
-        cargarGuias();
+        cargar();
     </script>
 </body>
 </html>
