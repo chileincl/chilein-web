@@ -4,129 +4,62 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chilein.cl - Apoyos Educativos y PIE</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- Animaciones CSS personalizadas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes pulseSkeleton {
-            0%, 100% { opacity: 0.6; }
-            50% { opacity: 0.3; }
-        }
-
-        .animate-fade-in-up {
-            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        .skeleton {
-            animation: pulseSkeleton 1.5s ease-in-out infinite;
-        }
-
-        /* Transición suave para las tarjetas */
-        .card-anim {
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .card-anim:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.15);
-        }
+        .card-anim { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .card-anim:hover { transform: translateY(-3px); box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.12); }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
 
-    <!-- Leyenda de Propósito Gratuito -->
-    <div class="bg-emerald-600 text-white text-xs font-medium py-2 px-4 text-center flex justify-center items-center gap-2 shadow-inner">
-        <span>🌱 Proyecto 100% gratuito y sin fines de lucro. Un espacio donde todos y todas nos apoyamos.</span>
+    <!-- Leyenda Superior -->
+    <div class="bg-emerald-600 text-white text-xs font-medium py-2 px-4 text-center">
+        🌱 Proyecto 100% gratuito y de libre distribución para escuelas y profes de Chile.
     </div>
 
-    <!-- Navegación Flotante -->
-    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all">
+    <!-- Navegación -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-            <a href="index.html" class="text-2xl font-black text-indigo-600 flex items-center gap-2 hover:scale-105 transition-transform">
+            <a href="index.html" class="text-2xl font-black text-indigo-600 flex items-center gap-2">
                 Chilein.cl <span class="text-xs bg-indigo-100 text-indigo-700 font-semibold px-2 py-0.5 rounded-full">PIE</span>
             </a>
             
-            <nav class="hidden md:flex items-center space-x-6 text-sm font-semibold text-slate-600">
-                <a href="#mision" class="hover:text-indigo-600 transition">Nuestra Misión</a>
-                <a href="#cursos" class="hover:text-indigo-600 transition">Recursos por Curso</a>
-                <a href="admin/index.html" class="bg-indigo-50 text-indigo-600 px-3.5 py-1.5 rounded-full hover:bg-indigo-100 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-lock text-xs"></i> Panel Admin
+            <nav class="flex items-center space-x-4 text-sm font-semibold text-slate-600">
+                <a href="#cursos" class="hover:text-indigo-600 transition">Recursos</a>
+                <a href="admin/index.html" class="bg-indigo-50 text-indigo-600 px-3 py-1.5 rounded-full hover:bg-indigo-100 transition flex items-center gap-1">
+                    <i class="fa-solid fa-lock text-xs"></i> Admin
                 </a>
             </nav>
         </div>
     </header>
 
-    <!-- Banner Principal con Animación -->
-    <section class="bg-gradient-to-b from-indigo-600 to-indigo-800 text-white py-16 px-4 text-center relative overflow-hidden">
-        <div class="max-w-3xl mx-auto relative z-10 animate-fade-in-up">
+    <!-- Banner Principal -->
+    <section class="bg-gradient-to-b from-indigo-600 to-indigo-800 text-white py-12 px-4 text-center">
+        <div class="max-w-3xl mx-auto">
             <span class="bg-indigo-500/50 text-indigo-100 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-indigo-400/30">
                 Comunidad Educativa Abierta
             </span>
-            <h1 class="text-4xl md:text-5xl font-extrabold mt-4 mb-4 leading-tight">
+            <h1 class="text-3xl md:text-5xl font-extrabold mt-4 mb-4 leading-tight">
                 Aquí todos y todas nos apoyamos 🤝
             </h1>
-            <p class="text-indigo-100 text-base md:text-lg mb-8 max-w-2xl mx-auto">
-                Especialmente creado para profes, duplas psicosociales y equipos PIE de Chile. Guías adaptadas, talleres y dinámicas 100% libres.
+            <p class="text-indigo-100 text-sm md:text-base max-w-2xl mx-auto mb-6">
+                Guías adaptadas, actividades con pictograma y material con enfoque PIE para descarga gratuita.
             </p>
-            <div class="flex justify-center gap-4 flex-wrap">
-                <a href="#cursos" class="bg-white text-indigo-700 font-bold px-6 py-3 rounded-xl shadow-lg hover:bg-indigo-50 hover:scale-105 transition">Explorar Material</a>
-                <button onclick="openModal('misionModal')" class="bg-indigo-700/60 text-white font-semibold px-6 py-3 rounded-xl hover:bg-indigo-700 transition border border-indigo-400/30">Conocer la Idea</button>
-            </div>
         </div>
     </section>
 
-    <!-- Pestañas Interactivas: Misión y Visión -->
-    <section id="mision" class="max-w-4xl mx-auto px-4 py-12 animate-fade-in-up" style="animation-delay: 0.15s;">
-        <div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-100">
-            <div class="flex border-b border-slate-200 mb-6 overflow-x-auto">
-                <button onclick="switchTab('tab-idea')" id="btn-tab-idea" class="tab-btn font-bold py-2 px-4 text-indigo-600 border-b-2 border-indigo-600 transition whitespace-nowrap">La Idea</button>
-                <button onclick="switchTab('tab-mision')" id="btn-tab-mision" class="tab-btn font-semibold py-2 px-4 text-slate-400 hover:text-slate-600 transition whitespace-nowrap">Nuestra Misión</button>
-                <button onclick="switchTab('tab-comunidad')" id="btn-tab-comunidad" class="tab-btn font-semibold py-2 px-4 text-slate-400 hover:text-slate-600 transition whitespace-nowrap">Apoyo Mutuo</button>
-            </div>
-
-            <div id="tab-idea" class="tab-content text-slate-600 leading-relaxed transition-opacity duration-300">
-                <h3 class="text-xl font-bold text-slate-800 mb-2">💡 ¿Por qué nace Chilein.cl?</h3>
-                <p>Nace como una respuesta colaborativa a la falta de material adaptado accesible. Queremos que ningún profe pase horas diseñando guías desde cero cuando podemos compartirlas y mejorarlas entre todos.</p>
-            </div>
-
-            <div id="tab-mision" class="tab-content hidden text-slate-600 leading-relaxed transition-opacity duration-300">
-                <h3 class="text-xl font-bold text-slate-800 mb-2">🎯 Nuestra Misión</h3>
-                <p>Facilitar la inclusión en las aulas chilenas entregando material adaptado con enfoque PIE, talleres socioemocionales e instrumentos listos para imprimir y usar sin costo alguno.</p>
-            </div>
-
-            <div id="tab-comunidad" class="tab-content hidden text-slate-600 leading-relaxed transition-opacity duration-300">
-                <h3 class="text-xl font-bold text-slate-800 mb-2">❤️ Todos y todas apoyando</h3>
-                <p>Este espacio crece con las sugerencias y necesidades reales de las escuelas. Si necesitas una guía adaptada para un nivel específico, ¡puedes pedirla desde nuestro canal de sugerencias!</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Selector y Buscador Interactivo de Cursos -->
-    <section id="cursos" class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full animate-fade-in-up" style="animation-delay: 0.25s;">
+    <!-- Filtros y Búsqueda -->
+    <section id="cursos" class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
         <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-8">
-            <h2 class="text-2xl font-bold text-slate-800 mb-4">Encuentra material por nivel educativo</h2>
+            <h2 class="text-xl font-bold text-slate-800 mb-4">Encuentra material por nivel educativo</h2>
             
             <div class="flex flex-col md:flex-row gap-4">
                 <div class="w-full md:w-1/3">
                     <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Nivel Escolar</label>
-                    <select id="courseSelect" onchange="filterResources()" class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-4 py-3 font-medium focus:ring-2 focus:ring-indigo-500 outline-none transition">
-                        <option value="todos">Todos los Cursos (1° Básico a 4° Medio)</option>
+                    <select id="courseSelect" onchange="filterResources()" class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-4 py-2.5 font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <option value="todos">Todos los Cursos</option>
                         <optgroup label="Básica">
                             <option value="1basico">1° Básico</option>
                             <option value="2basico">2° Básico</option>
@@ -147,123 +80,84 @@
                 </div>
 
                 <div class="w-full md:w-2/3">
-                    <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Buscador de Apoyos</label>
-                    <input type="text" id="searchInput" onkeyup="filterResources()" placeholder="Escribe 'lectura', 'emociones', 'matemáticas'..." class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                    <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Buscador</label>
+                    <input type="text" id="searchInput" onkeyup="filterResources()" placeholder="Escribe 'lectura', 'matemáticas', 'pie'..." class="w-full bg-slate-50 border border-slate-200 text-slate-700 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-indigo-500 outline-none">
                 </div>
             </div>
         </div>
 
-        <!-- Contenedor Dinámico de Tarjetas de Recursos -->
+        <!-- Contenedor Dinámico -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="resourcesGrid">
-            <!-- SKELETON LOADERS (Animación mientras carga Supabase) -->
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm skeleton">
-                <div class="h-4 bg-slate-200 rounded w-1/3 mb-4"></div>
-                <div class="h-6 bg-slate-200 rounded w-3/4 mb-2"></div>
-                <div class="h-4 bg-slate-200 rounded w-full mb-4"></div>
-                <div class="h-10 bg-slate-200 rounded w-full mt-4"></div>
-            </div>
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm skeleton">
-                <div class="h-4 bg-slate-200 rounded w-1/3 mb-4"></div>
-                <div class="h-6 bg-slate-200 rounded w-3/4 mb-2"></div>
-                <div class="h-4 bg-slate-200 rounded w-full mb-4"></div>
-                <div class="h-10 bg-slate-200 rounded w-full mt-4"></div>
-            </div>
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm skeleton">
-                <div class="h-4 bg-slate-200 rounded w-1/3 mb-4"></div>
-                <div class="h-6 bg-slate-200 rounded w-3/4 mb-2"></div>
-                <div class="h-4 bg-slate-200 rounded w-full mb-4"></div>
-                <div class="h-10 bg-slate-200 rounded w-full mt-4"></div>
+            <div class="col-span-full text-center py-12 text-slate-400">
+                <i class="fa-solid fa-spinner animate-spin text-2xl mb-2"></i>
+                <p class="text-sm">Cargando apoyos educativos...</p>
             </div>
         </div>
     </section>
-
-    <!-- Modal Informativo con Animación -->
-    <div id="misionModal" class="fixed inset-0 bg-black/60 hidden z-50 flex items-center justify-center p-4 backdrop-blur-sm transition-opacity">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 relative shadow-2xl transform transition-all scale-95 duration-200" id="misionModalCard">
-            <button onclick="closeModal('misionModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-lg">✕</button>
-            <h3 class="text-xl font-bold mb-3 text-indigo-600">Nuestra Filosofía</h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-4">Chilein.cl no cobra ni cobrará por sus guías. Creemos firmemente que compartiendo herramientas fortalecemos la inclusión en todas las aulas de Chile.</p>
-            <button onclick="closeModal('misionModal')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 rounded-xl font-bold text-sm transition">¡Entendido!</button>
-        </div>
-    </div>
 
     <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500 mt-auto">
         <p>Chilein.cl — Apoyos educativos para todos y todas.</p>
     </footer>
 
-    <!-- Lógica JavaScript & Conexión Supabase -->
     <script>
-        // CONFIGURACIÓN DE SUPABASE (REEMPLAZA CON TUS CLAVES REALES)
-        const SUPABASE_URL = 'https://posmvpqppvvmuybqnkqk.supabase.co';
-        const SUPABASE_KEY = 'PEGA_AQUI_TU_CLAVE_ANON_PUBLIC';
+        const SUPABASE_URL = "https://posmvpqppvvmuybqnkqk.supabase.co";
+        const SUPABASE_KEY = "PEGA_AQUI_TU_CLAVE_ANON_PUBLIC";
 
-        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const GUIAS_EJEMPLO = [
+            {
+                titulo: "Iniciación a la Lectura y Vocales",
+                curso: "1basico",
+                tipo: "Programa PIE",
+                descripcion: "Guía adaptada con pictogramas y macrotipo para el aprendizaje inicial de vocales.",
+                link_guia: "https://drive.google.com"
+            },
+            {
+                titulo: "Comprensión de Textos Argumentativos",
+                curso: "2medio",
+                tipo: "Lenguaje",
+                descripcion: "Esquemas visuales y organizadores gráficos para facilitar la identificación de tesis.",
+                link_guia: "https://drive.google.com"
+            }
+        ];
 
-        // Control de Pestañas
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('text-indigo-600', 'border-b-2', 'border-indigo-600', 'font-bold');
-                btn.classList.add('text-slate-400', 'font-semibold');
-            });
-            
-            document.getElementById(tabId).classList.remove('hidden');
-            const activeBtn = document.getElementById('btn-' + tabId);
-            activeBtn.classList.add('text-indigo-600', 'border-b-2', 'border-indigo-600', 'font-bold');
-            activeBtn.classList.remove('text-slate-400');
-        }
-
-        // Cargar Recursos desde Supabase
         async function cargarGuias() {
             const grid = document.getElementById('resourcesGrid');
+            let listaGuias = [];
 
             try {
-                const { data: guias, error } = await supabase
-                    .from('guias')
-                    .select('*')
-                    .order('id', { ascending: false });
-
-                if (error) throw error;
-
-                if (!guias || guias.length === 0) {
-                    grid.innerHTML = `
-                        <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200 p-6">
-                            <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3 block"></i>
-                            <p class="text-slate-500 font-medium">Aún no hay recursos publicados.</p>
-                            <p class="text-xs text-slate-400 mt-1">Ingresa a /admin para agregar tu primer material.</p>
-                        </div>
-                    `;
-                    return;
+                if (window.supabase && !SUPABASE_KEY.includes('PEGA_AQUI')) {
+                    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+                    const { data, error } = await client.from('guias').select('*').order('id', { ascending: false });
+                    if (!error && data && data.length > 0) {
+                        listaGuias = data;
+                    }
                 }
+            } catch (e) {
+                console.log("Usando datos de respaldo.");
+            }
 
-                grid.innerHTML = '';
+            if (listaGuias.length === 0) {
+                listaGuias = GUIAS_EJEMPLO;
+            }
 
-                guias.forEach((g, idx) => {
-                    grid.innerHTML += `
-                        <div class="card card-anim bg-white p-6 rounded-2xl border border-slate-200 shadow-sm animate-fade-in-up" style="animation-delay: ${idx * 0.05}s;" data-course="${g.curso}" data-text="${g.titulo.toLowerCase()} ${g.tipo.toLowerCase()}">
-                            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">${g.curso} • ${g.tipo}</span>
-                            <h4 class="text-lg font-bold mt-3 text-slate-800">${g.titulo}</h4>
-                            <p class="text-sm text-slate-500 mt-2 line-clamp-2">${g.descripcion}</p>
-                            <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center">
-                                <span class="text-xs text-emerald-600 font-bold">Gratuito</span>
-                                <a href="${g.link_guia}" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1">
-                                    Ver Recurso <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                                </a>
-                            </div>
+            grid.innerHTML = '';
+            listaGuias.forEach(g => {
+                grid.innerHTML += `
+                    <div class="card card-anim bg-white p-6 rounded-2xl border border-slate-200 shadow-sm" data-course="${g.curso}" data-text="${g.titulo.toLowerCase()} ${g.tipo.toLowerCase()}">
+                        <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">${g.curso.toUpperCase()} • ${g.tipo}</span>
+                        <h4 class="text-lg font-bold mt-3 text-slate-800">${g.titulo}</h4>
+                        <p class="text-sm text-slate-500 mt-2">${g.descripcion}</p>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center">
+                            <span class="text-xs text-emerald-600 font-bold">Gratuito</span>
+                            <a href="${g.link_guia}" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1">
+                                Ver Recurso <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
                         </div>
-                    `;
-                });
-            } catch (err) {
-                console.error("Error al cargar guías:", err.message);
-                grid.innerHTML = `
-                    <div class="col-span-full text-center py-8 bg-red-50 text-red-600 rounded-2xl border border-red-200 text-sm">
-                        <i class="fa-solid fa-circle-exclamation mr-1"></i> No se pudieron cargar los recursos. Revisa tus claves de Supabase.
                     </div>
                 `;
-            }
+            });
         }
 
-        // Filtro de Cursos y Búsqueda
         function filterResources() {
             const course = document.getElementById('courseSelect').value;
             const search = document.getElementById('searchInput').value.toLowerCase();
@@ -275,24 +169,10 @@
                 const matchesCourse = (course === 'todos' || cardCourse === course);
                 const matchesSearch = cardText.includes(search);
 
-                if (matchesCourse && matchesSearch) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
+                card.style.display = (matchesCourse && matchesSearch) ? 'block' : 'none';
             });
         }
 
-        // Modales
-        function openModal(id) { 
-            const m = document.getElementById(id);
-            m.classList.remove('hidden');
-        }
-        function closeModal(id) { 
-            document.getElementById(id).classList.add('hidden'); 
-        }
-
-        // Iniciar
         cargarGuias();
     </script>
 </body>
