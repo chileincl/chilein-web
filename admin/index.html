@@ -4,17 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Administración - Chilein.cl</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="bg-slate-100 min-h-screen text-slate-800 font-sans p-4 md:p-8 flex items-center justify-center">
 
-    <!-- 1. PANTALLA DE ACCESO (CONTRASEÑA) -->
+    <!-- 1. PANTALLA DE LOGIN (PIDE CONTRASEÑA) -->
     <div id="loginSection" class="w-full max-w-md bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-200">
         <div class="text-center mb-6">
             <h1 class="text-2xl font-black text-indigo-600 flex items-center justify-center gap-2">
-                Chilein.cl <span class="text-xs bg-indigo-100 text-indigo-700 font-semibold px-2 py-0.5 rounded-full">Admin</span>
+                Chilein.cl <span class="text-xs bg-indigo-100 text-indigo-700 font-semibold px-2.5 py-1 rounded-full">Admin</span>
             </h1>
             <p class="text-xs text-slate-500 mt-1">Ingresa tu clave de administración</p>
         </div>
@@ -35,20 +38,20 @@
         </form>
     </div>
 
-    <!-- 2. FORMULARIO DE PUBLICACIÓN -->
-    <div id="adminPanel" class="w-full max-w-xl bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-200 hidden">
+    <!-- 2. FORMULARIO DE PUBLICACIÓN AUTOMÁTICA -->
+    <div id="adminPanel" class="w-full max-w-lg bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-200 hidden">
         <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
             <div>
                 <h1 class="text-xl font-black text-indigo-600">Chilein.cl Admin</h1>
-                <p class="text-xs text-slate-500">Publicación instantánea en tiempo real</p>
+                <p class="text-xs text-slate-500">Publicador automático en tiempo real</p>
             </div>
             <button onclick="cerrarSesion()" class="text-xs text-slate-400 hover:text-red-500 font-semibold transition flex items-center gap-1">
                 <i class="fa-solid fa-right-from-bracket"></i> Salir
             </button>
         </div>
 
-        <!-- Banner de Mensaje / Alertas -->
-        <div id="statusBanner" class="hidden mb-4 p-3 rounded-xl text-xs font-medium text-center"></div>
+        <!-- Banner de Diagnóstico / Alertas -->
+        <div id="statusBanner" class="hidden mb-4 p-4 rounded-xl text-xs font-medium space-y-1"></div>
 
         <form id="guiaForm" onsubmit="guardarGuia(event)" class="space-y-4">
             <div>
@@ -60,18 +63,22 @@
                 <div>
                     <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Curso / Nivel</label>
                     <select id="curso" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                        <option value="1basico">1° Básico</option>
-                        <option value="2basico">2° Básico</option>
-                        <option value="3basico">3° Básico</option>
-                        <option value="4basico">4° Básico</option>
-                        <option value="5basico">5° Básico</option>
-                        <option value="6basico">6° Básico</option>
-                        <option value="7basico">7° Básico</option>
-                        <option value="8basico">8° Básico</option>
-                        <option value="1medio">1° Medio</option>
-                        <option value="2medio">2° Medio</option>
-                        <option value="3medio">3° Medio</option>
-                        <option value="4medio">4° Medio</option>
+                        <optgroup label="Educación Básica">
+                            <option value="1basico">1° Básico</option>
+                            <option value="2basico">2° Básico</option>
+                            <option value="3basico">3° Básico</option>
+                            <option value="4basico">4° Básico</option>
+                            <option value="5basico">5° Básico</option>
+                            <option value="6basico">6° Básico</option>
+                            <option value="7basico">7° Básico</option>
+                            <option value="8basico">8° Básico</option>
+                        </optgroup>
+                        <optgroup label="Educación Media">
+                            <option value="1medio">1° Medio</option>
+                            <option value="2medio">2° Medio</option>
+                            <option value="3medio">3° Medio</option>
+                            <option value="4medio">4° Medio</option>
+                        </optgroup>
                     </select>
                 </div>
 
@@ -82,40 +89,42 @@
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Descripción Breve (Resumen en portada)</label>
-                <textarea id="descripcion" rows="2" placeholder="Resumen corto del material que aparecerá en la tarjeta principal..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" required></textarea>
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Descripción Breve</label>
+                <textarea id="descripcion" rows="3" placeholder="Resumen corto del material que se mostrará en la portada..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" required></textarea>
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Menu Informativo / Orientaciones Pedagógicas</label>
-                <textarea id="orientaciones" rows="3" placeholder="Ej: 1. Trabajar en grupos pequeños. 2. Acompañar la lectura en voz alta..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Enlace Guía (PDF en Drive/Canva)</label>
-                    <input type="url" id="linkGuia" placeholder="https://drive.google.com/..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" required>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">ID Video YouTube (Opcional)</label>
-                    <input type="text" id="youtubeId" placeholder="Ej: dQw4w9WgXcQ" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-                </div>
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Enlace de la Guía (PDF / Drive / Canva)</label>
+                <input type="url" id="linkGuia" placeholder="https://drive.google.com/file/d/..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" required>
             </div>
 
             <button type="submit" id="btnSubmit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2 mt-2">
-                <i class="fa-solid fa-paper-plane"></i> Publicar Automáticamente
+                <i class="fa-solid fa-paper-plane"></i> Publicar Inmediatamente
             </button>
         </form>
     </div>
 
+    <!-- LOGICA DE CONEXION Y AUTENTICACIÓN -->
     <script>
-        const CLAVE_ADMIN = "Dani3l4020.@";
+        // CONTRASEÑA DE ACCESO
+        const CLAVE_ADMIN = "chilein2026";
 
         // CREDENCIALES DE SUPABASE
-        const SUPABASE_URL = 'https://posmvpqppvvmuybqnkqk.supabase.co';
-        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvc212cHFwcHZ2bXV5YnFua3FrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5MzQyMTcsImV4cCI6MjEwMzUxMDIxN30.KlZRD6ZxTbjhuBplfsYpLz70HhAg4hi_Qs1ZaXUOLM4';
+        const RAW_URL = "https://posmvpqppvvmuybqnkqk.supabase.co";
+        const SUPABASE_KEY = "PEGA_AQUI_TU_CLAVE_ANON_PUBLIC";
 
-        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        // Limpieza de URL por si incluye sufijos como /rest/v1/
+        const SUPABASE_URL = RAW_URL.replace(/\/rest\/v1\/?$/, '').replace(/\/$/, '');
+
+        let supabase = null;
+
+        try {
+            if (window.supabase && typeof window.supabase.createClient === 'function') {
+                supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+            }
+        } catch (e) {
+            console.error("Error al inicializar cliente Supabase:", e);
+        }
 
         function validarAcceso(e) {
             e.preventDefault();
@@ -135,54 +144,81 @@
             document.getElementById('adminPanel').classList.add('hidden');
             document.getElementById('loginSection').classList.remove('hidden');
             document.getElementById('claveInput').value = '';
-            mostrarBanner('', '');
+            ocultarBanner();
         }
 
-        function mostrarBanner(mensaje, tipo) {
+        function mostrarBanner(mensaje, tipo, detalle = '') {
             const banner = document.getElementById('statusBanner');
-            if (!mensaje) {
-                banner.classList.add('hidden');
-                return;
-            }
-            banner.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'bg-red-50', 'text-red-700', 'border-emerald-200', 'border-red-200');
+            banner.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200', 'bg-red-50', 'text-red-700', 'border-red-200');
+            
             if (tipo === 'exito') {
                 banner.classList.add('bg-emerald-50', 'text-emerald-700', 'border', 'border-emerald-200');
-                banner.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${mensaje}`;
+                banner.innerHTML = `<div class="font-bold"><i class="fa-solid fa-circle-check mr-1"></i> ${mensaje}</div>`;
             } else {
                 banner.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
-                banner.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> ${mensaje}`;
+                banner.innerHTML = `
+                    <div class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> ${mensaje}</div>
+                    ${detalle ? `<div class="text-[11px] mt-1 font-mono opacity-90">${detalle}</div>` : ''}
+                `;
             }
+        }
+
+        function ocultarBanner() {
+            const banner = document.getElementById('statusBanner');
+            banner.classList.add('hidden');
+            banner.innerHTML = '';
         }
 
         async function guardarGuia(e) {
             e.preventDefault();
+            ocultarBanner();
+
             const btn = document.getElementById('btnSubmit');
-            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Guardando...';
+            btn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Publicando...';
             btn.disabled = true;
-            mostrarBanner('', '');
+
+            if (!supabase) {
+                mostrarBanner("No se pudo conectar con el cliente de Supabase.", "error", "Verifica la inclusión de la librería CDN de Supabase.");
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Publicar Inmediatamente';
+                btn.disabled = false;
+                return;
+            }
+
+            if (SUPABASE_KEY.includes('PEGA_AQUI')) {
+                mostrarBanner("Falta configurar la clave ANON public de Supabase.", "error", "Copia tu clave anon de Project Settings > API y pégala en SUPABASE_KEY.");
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Publicar Inmediatamente';
+                btn.disabled = false;
+                return;
+            }
 
             const datos = {
-                titulo: document.getElementById('titulo').value,
+                titulo: document.getElementById('titulo').value.trim(),
                 curso: document.getElementById('curso').value,
-                tipo: document.getElementById('tipo').value,
-                descripcion: document.getElementById('descripcion').value,
-                link_guia: document.getElementById('linkGuia').value
+                tipo: document.getElementById('tipo').value.trim(),
+                descripcion: document.getElementById('descripcion').value.trim(),
+                link_guia: document.getElementById('linkGuia').value.trim()
             };
 
             try {
-                const { error } = await supabase.from('guias').insert([datos]);
+                const { data, error } = await supabase.from('guias').insert([datos]).select();
 
                 if (error) {
-                    mostrarBanner(`Error de la base de datos: ${error.message} (Código: ${error.code || 'Desconocido'})`, 'error');
+                    let ayuda = error.message;
+                    if (error.code === '42501' || error.message.includes('row-level security')) {
+                        ayuda = 'Faltan permisos en la base de datos (RLS). Ejecuta la regla SQL de acceso público.';
+                    } else if (error.code === '42703' || error.message.includes('column')) {
+                        ayuda = 'Incompatibilidad de columnas en la tabla "guias".';
+                    }
+                    mostrarBanner('Error al publicar en Supabase.', 'error', `${ayuda} (Código: ${error.code || 'S/C'})`);
                 } else {
-                    mostrarBanner('🎉 ¡Publicado con éxito! Se cargará de inmediato en la web.', 'exito');
+                    mostrarBanner('¡Guía publicada con éxito! Ya está visible en chilein.cl', 'exito');
                     document.getElementById('guiaForm').reset();
                 }
             } catch (err) {
-                mostrarBanner(`Error de red o conexión: ${err.message}`, 'error');
+                mostrarBanner('Error inesperado de red o conexión.', 'error', err.message);
             }
 
-            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Publicar Automáticamente';
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Publicar Inmediatamente';
             btn.disabled = false;
         }
     </script>
